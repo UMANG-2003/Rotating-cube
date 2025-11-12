@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotating 3D Cube</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            perspective: 1000px;
+            background-color: black;
+        }
+
+        .cube {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 40s linear infinite ;
+        }
+
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(#054c5a, #7f00ce);
+            border: 1px solid black;
+            opacity: 0.8;
+            border-radius: 10%;
+        }
+
+        .face.front {
+            transform: translateZ(200px);
+
+        }
+
+        .face.back {
+            transform: rotateY(180deg) translateZ(200px);
+        }
+
+        .face.right {
+            transform: rotateY(90deg) translateZ(200px);
+        }
+
+        .face.left {
+            transform: rotateY(-90deg) translateZ(200px);
+        }
+
+        .face.top {
+            transform: rotateX(90deg) translateZ(200px);
+        }
+
+        .face.bottom {
+            transform: rotateX(-90deg) translateZ(200px);
+            /* box-shadow: 0px 0px 100px 60px #00ce00; */
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotateX(100deg) rotateY(0deg);
+                /* background: linear-gradient(#151515, #0089ce); */
+            }
+
+            to {
+                transform: rotateX(360deg) rotateY(3600deg);
+            }
+        }
+
+        .shadow {
+            box-shadow: 0px 0px 100px 50px #112073;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cube">
+        <div class="face front shadow"><p style="text-align: center; font-weight: bolder; font-size: x-large; font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;-webkit-text-stroke-color:rgba(0, 255, 26, 0.901); -webkit-text-stroke-width: 1px;"></p></div>
+        <div class="face back shadow"></div>
+        <div class="face right shadow"></div>
+        <div class="face left shadow"></div>
+        <div class="face top shadow"></div>
+        <div class="face bottom shadow"></div>
+    </div>
+</body>
+
+</html>
